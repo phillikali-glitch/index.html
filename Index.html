@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HORBTEC Geo Mapping</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid #2c3e50;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            height: 60px;
+            margin-right: 15px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 28px;
+        }
+        
+        .intro {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .intro h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .intro p {
+            margin-bottom: 15px;
+        }
+        
+        .form-container {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        select, button {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        select {
+            background-color: #f8f9fa;
+        }
+        
+        button {
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            background-color: #1a252f;
+        }
+        
+        .results {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            display: none;
+        }
+        
+        .results h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .download-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .download-btn {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            background-color: #27ae60;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .download-btn:hover {
+            background-color: #219653;
+        }
+        
+        .contact-btn {
+            display: block;
+            width: 200px;
+            margin: 30px auto;
+            padding: 12px;
+            background-color: #e74c3c;
+            color: white;
+            text-align: center;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .contact-btn:hover {
+            background-color: #c0392b;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            border-top: 1px solid #ddd;
+            color: #7f8c8d;
+        }
+        
+        @media (min-width: 768px) {
+            .form-row {
+                display: flex;
+                gap: 20px;
+            }
+            
+            .form-group {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="https://i.ibb.co/jCF6Fqp/images-7.jpg" alt="HORBTEC Logo" class="logo">
+            <h1>HORBTEC Geo Mapping</h1>
+        </header>
+        
+        <section class="intro">
+            <h2>East and Central Africa Geographic Data Explorer</h2>
+            <p>Welcome to HORBTEC Geo Mapping, your comprehensive solution for accessing and exporting geographic data across East and Central Africa. This tool allows you to explore various points of interest including shops, markets, schools, health centers, and many other facilities.</p>
+            <p>Simply select your country of interest, then narrow down by region and district/county to explore available amenities. Export the data to CSV or Excel format for further analysis, planning, or reference.</p>
+        </section>
+        
+        <section class="form-container">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="country">Select Country:</label>
+                    <select id="country">
+                        <option value="">-- Select Country --</option>
+                        <option value="uganda">Uganda</option>
+                        <option value="kenya">Kenya</option>
+                        <option value="tanzania">Tanzania</option>
+                        <option value="rwanda">Rwanda</option>
+                        <option value="burundi">Burundi</option>
+                        <option value="drc">Democratic Republic of Congo</option>
+                        <option value="south_sudan">South Sudan</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="region">Select Region:</label>
+                    <select id="region" disabled>
+                        <option value="">-- Select Region --</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="district">Select District/County:</label>
+                    <select id="district" disabled>
+                        <option value="">-- Select District/County --</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="poi">Select Point of Interest:</label>
+                    <select id="poi">
+                        <option value="">-- Select POI Type --</option>
+                        <option value="supermarket">Supermarkets</option>
+                        <option value="shop">Shops</option>
+                        <option value="market">Markets</option>
+                        <option value="fuel">Petrol Stations</option>
+                        <option value="school">Schools</option>
+                        <option value="bar">Bars</option>
+                        <option value="hotel">Hotels</option>
+                        <option value="playground">Playgrounds</option>
+                        <option value="farm">Farms</option>
+                        <option value="mine">Mines</option>
+                        <option value="well">Wells</option>
+                        <option value="water">Water Sources</option>
+                        <option value="police">Police Stations</option>
+                        <option value="health">Health Centers</option>
+                        <option value="garage">Garages</option>
+                        <option value="town">Towns</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button id="run-query">Generate Data</button>
+        </section>
+        
+        <div class="loading">
+            <div class="spinner"></div>
+            <p>Processing your request... This may take a few moments.</p>
+        </div>
+        
+        <section class="results" id="results-section">
+            <h2>Data Results</h2>
+            <p>Your data is ready for export. Select your preferred format below:</p>
+            
+            <div class="download-buttons">
+                <a href="#" class="download-btn" id="download-csv">Download CSV</a>
+                <a href="#" class="download-btn" id="download-excel">Download Excel</a>
+            </div>
+        </section>
+        
+        <a href="mailto:info@horbtec.com" class="contact-btn">Contact Us</a>
+    </div>
+    
+    <footer>
+        <p>&copy; 2025 HORBTEC Geo Mapping. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Country-region-district data structure
+        const locationData = {
+            uganda: {
+                regions: {
+                    "Central Uganda": ["Kampala", "Wakiso", "Mukono", "Luwero", "Mityana", "Nakaseke", "Nakasongola", "Kayunga", "Buikwe", "Buvuma"],
+                    "Eastern Uganda": ["Jinja", "Iganga", "Kamuli", "Bugiri", "Mayuge", "Namutumba", "Kaliro", "Busia", "Tororo", "Pallisa", "Budaka", "Butaleja", "Sironko", "Bulambuli", "Kapchorwa", "Kween", "Mbale", "Manafwa", "Bududa"],
+                    "Northern Uganda": ["Gulu", "Kitgum", "Pader", "Agago", "Lira", "Alebtong", "Dokolo", "Amolatar", "Apac", "Kole", "Oyam", "Nwoya", "Omoro", "Arua", "Nebbi", "Zombo", "Koboko", "Yumbe", "Moyo", "Adjumani"],
+                    "Western Uganda": ["Mbarara", "Bushenyi", "Sheema", "Ntungamo", "Rukungiri", "Kabale", "Kisoro", "Kanungu", "Kasese", "Bundibugyo", "Hoima", "Kibaale", "Masindi", "Buliisa", "Kiryandongo", "Fort Portal", "Kyenjojo", "Kamwenge", "Ibanda", "Isingiro"]
+                }
+            },
+            kenya: {
+                regions: {
+                    "Nairobi": ["Nairobi"],
+                    "Central Kenya": ["Kiambu", "Murang'a", "Nyeri", "Nyandarua", "Kirinyaga"],
+                    "Coastal Kenya": ["Mombasa", "Kwale", "Kilifi", "Tana River", "Lamu", "Taita-Taveta"],
+                    "Eastern Kenya": ["Embu", "Machakos", "Makueni", "Meru", "Tharaka-Nithi", "Kitui"],
+                    "North Eastern Kenya": ["Garissa", "Wajir", "Mandera"],
+                    "Nyanza Kenya": ["Kisumu", "Homa Bay", "Migori", "Kisii", "Nyamira", "Siaya"],
+                    "Rift Valley Kenya": ["Nakuru", "Uasin Gishu", "Trans Nzoia", "Baringo", "Samburu", "Turkana", "West Pokot", "Elgeyo-Marakwet", "Nandi", "Kajiado", "Kericho", "Bomet", "Narok", "Laikipia"]
+                }
+            },
+            tanzania: {
+                regions: {
+                    "Arusha": ["Arusha", "Arumeru", "Karatu", "Monduli", "Ngorongoro"],
+                    "Dar es Salaam": ["Ilala", "Kinondoni", "Temeke", "Kigamboni", "Ubungo"],
+                    "Dodoma": ["Dodoma", "Bahi", "Chamwino", "Chemba", "Kondoa", "Kongwa", "Mpwapwa"],
+                    "Geita": ["Geita", "Bukombe", "Chato", "Mbogwe", "Nyang'hwale"],
+                    "Mwanza": ["Ilemela", "Nyamagana", "Sengerema", "Ukerewe", "Magu", "Misungwi", "Kwimba"]
+                }
+            },
+            rwanda: {
+                regions: {
+                    "Kigali": ["Gasabo", "Kicukiro", "Nyarugenge"],
+                    "Southern Province": ["Gisagara", "Huye", "Kamonyi", "Muhanga", "Nyamagabe", "Nyanza", "Nyaruguru", "Ruhango"],
+                    "Western Province": ["Karongi", "Ngororero", "Nyabihu", "Nyamasheke", "Rubavu", "Rutsiro", "Rusizi"],
+                    "Northern Province": ["Burera", "Gakenke", "Gicumbi", "Musanze", "Rulindo"],
+                    "Eastern Province": ["Bugesera", "Gatsibo", "Kayonza", "Kirehe", "Ngoma", "Nyagatare", "Rwamagana"]
+                }
+            }
+            // Additional countries would be added here
+        };
+
+        // POI to OSM tag mapping
+        const poiMapping = {
+            supermarket: '"shop"="supermarket"',
+            shop: '"shop"',
+            market: '"amenity"="marketplace"',
+            fuel: '"amenity"="fuel"',
+            school: '"amenity"="school"',
+            bar: '"amenity"="bar"',
+            hotel: '"tourism"="hotel"',
+            playground: '"leisure"="playground"',
+            farm: '"landuse"="farm"',
+            mine: '"landuse"="quarry"',
+            well: '"man_made"="well"',
+            water: '"natural"="water"',
+            police: '"amenity"="police"',
+            health: '"amenity"="hospital"',
+            garage: '"amenity"="garage"',
+            town: '"place"="town"'
+        };
+
+        // DOM elements
+        const countrySelect = document.getElementById('country');
+        const regionSelect = document.getElementById('region');
+        const districtSelect = document.getElementById('district');
+        const poiSelect = document.getElementById('poi');
+        const runButton = document.getElementById('run-query');
+        const resultsSection = document.getElementById('results-section');
+        const downloadCsv = document.getElementById('download-csv');
+        const downloadExcel = document.getElementById('download-excel');
+        const loadingIndicator = document.querySelector('.loading');
+
+        // Event listeners
+        countrySelect.addEventListener('change', updateRegions);
+        regionSelect.addEventListener('change', updateDistricts);
+        runButton.addEventListener('click', processQuery);
+
+        // Update regions based on country selection
+        function updateRegions() {
+            const country = countrySelect.value;
+            
+            // Reset regions and districts
+            regionSelect.innerHTML = '<option value="">-- Select Region --</option>';
+            districtSelect.innerHTML = '<option value="">-- Select District/County --</option>';
+            
+            if (country && locationData[country]) {
+                regionSelect.disabled = false;
+                
+                // Add regions to dropdown
+                for (const region in locationData[country].regions) {
+                    const option = document.createElement('option');
+                    option.value = region.toLowerCase().replace(/\s+/g, '_');
+                    option.textContent = region;
+                    regionSelect.appendChild(option);
+                }
+            } else {
+                regionSelect.disabled = true;
+                districtSelect.disabled = true;
+            }
+        }
+
+        // Update districts based on region selection
+        function updateDistricts() {
+            const country = countrySelect.value;
+            const region = regionSelect.value;
+            
+            // Reset districts
+            districtSelect.innerHTML = '<option value="">-- Select District/County --</option>';
+            
+            if (country && region && locationData[country]) {
+                const regionName = regionSelect.options[regionSelect.selectedIndex].text;
+                
+                if (locationData[country].regions[regionName]) {
+                    districtSelect.disabled = false;
+                    
+                    // Add districts to dropdown
+                    locationData[country].regions[regionName].forEach(district => {
+                        const option = document.createElement('option');
+                        option.value = district.toLowerCase().replace(/\s+/g, '_');
+                        option.textContent = district;
+                        districtSelect.appendChild(option);
+                    });
+                }
+            } else {
+                districtSelect.disabled = true;
+            }
+        }
+
+        // Process the query and fetch data from Overpass Turbo
+        function processQuery() {
+            const country = countrySelect.value;
+            const region = regionSelect.options[regionSelect.selectedIndex].text;
+            const district = districtSelect.options[districtSelect.selectedIndex].text;
+            const poiType = poiSelect.value;
+            
+            // Validate form
+            if (!country || !region || !district || !poiType) {
+                alert('Please fill all the fields before generating data.');
+                return;
+            }
+            
+            // Show loading indicator
+            loadingIndicator.style.display = 'block';
+            resultsSection.style.display = 'none';
+            
+            // Get OSM tag for selected POI
+            const osmTag = poiMapping[poiType];
+            
+            // Construct Overpass query
+            const query = `
+                [out:json][timeout:90];
+                area["name"="${district}"]->.searchArea;
+                (
+                    node[${osmTag}](area.searchArea);
+                    way[${osmTag}](area.searchArea);
+                    relation[${osmTag}](area.searchArea);
+                );
+                out center;
+            `;
+            
+            // Encode query for URL
+            const encodedQuery = encodeURIComponent(query);
+            
+            // Make request to Overpass API
+            fetch(`https://overpass-api.de/api/interpreter?data=${encodedQuery}`)
+                .then(response => response.json())
+                .then(data => processData(data, country, region, district, poiType))
+                .catch(error => {
+                    console.error('Error fetching data from Overpass API:', error);
+                    alert('An error occurred while fetching data. Please try again.');
+                    loadingIndicator.style.display = 'none';
+                });
+        }
+
+        // Process the data from Overpass Turbo
+        function processData(data, country, region, district, poiType) {
+            const results = [];
+            
+            data.elements.forEach(element => {
+                // Extract name
+                let name = 'Unnamed';
+                if (element.tags && element.tags.name) {
+                    name = element.tags.name;
+                }
+                
+                // Extract coordinates
+                let lat, lon;
+                if (element.type === 'node') {
+                    lat = element.lat;
+                    lon = element.lon;
+                } else if (element.center) {
+                    lat = element.center.lat;
+                    lon = element.center.lon;
+                } else {
+                    // Skip elements without coordinates
+                    return;
+                }
+                
+                // Create Google Maps link
+                const mapsLink = `https://www.google.com/maps?q=${lat},${lon}`;
+                
+                // Add to results
+                results.push({
+                    name: name,
+                    country: country,
+                    region: region,
+                    district: district,
+                    type: poiType,
+                    latitude: lat,
+                    longitude: lon,
+                    mapsLink: mapsLink
+                });
+            });
+            
+            // Generate export files
+            generateExportFiles(results, country, region, district, poiType);
+            
+            // Hide loading indicator and show results
+            loadingIndicator.style.display = 'none';
+            resultsSection.style.display = 'block';
+        }
+
+        // Generate CSV and Excel export files
+        function generateExportFiles(data, country, region, district, poiType) {
+            if (data.length === 0) {
+                alert('No data found for your selection. Please try a different area or point of interest.');
+                return;
+            }
+            
+            // Format current date for filename
+            const now = new Date();
+            const dateStr = `${now.getFullYear()}-${(now.getMonth()+1).toString().padStart(2, '0')}-${now.getDate().toString().padStart(2, '0')}`;
+            
+            // Create CSV content
+            let csvContent = 'HORBTEC Geo Mapping\n';
+            csvContent += `Generated: ${now.toLocaleString()}\n`;
+            csvContent += `Country: ${country}, Region: ${region}, District: ${district}, POI: ${poiType}\n\n`;
+            
+            // Add headers
+            csvContent += 'Name,Country,Region,District,Type,Latitude,Longitude,Google Maps Link\n';
+            
+            // Add data rows
+            data.forEach(item => {
+                csvContent += `"${item.name}",${item.country},${item.region},${item.district},${item.type},${item.latitude},${item.longitude},${item.mapsLink}\n`;
+            });
+            
+            // Create Excel content (simplified as CSV for demo purposes)
+            // In a real implementation, you might use a library like SheetJS
+            const excelContent = csvContent;
+            
+            // Create filenames
+            const filenameBase = `HORBTEC_GeoMapping_${country}_${region}_${district}_${poiType}_${dateStr}`;
+            
+            // Create download links
+            const csvBlob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const excelBlob = new Blob([excelContent], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8;' });
+            
+            downloadCsv.href = URL.createObjectURL(csvBlob);
+            downloadCsv.download = `${filenameBase}.csv`;
+            
+            downloadExcel.href = URL.createObjectURL(excelBlob);
+            downloadExcel.download = `${filenameBase}.xlsx`;
+        }
+    </script>
+</body>
+</html>
